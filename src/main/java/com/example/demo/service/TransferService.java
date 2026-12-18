@@ -25,14 +25,14 @@ public class TransferService {
     public TransactionResponse transfer(TransferRequest transferRequest) {
 
         if (transferRequest.getFromAccountId().equals(transferRequest.getToAccountId())) {
-            throw new InvalidTransferException("Both id can't be same");
+            throw new InvalidTransferException("Source and destination accounts must be different");
         }
 
         Account fromAccount = accountService.getAccountEntity(transferRequest.getFromAccountId());
         Account toAccount = accountService.getAccountEntity(transferRequest.getToAccountId());
 
         if (fromAccount.getBalance().compareTo(transferRequest.getAmount()) < 0) {
-            throw new InvalidTransferException("Amount must be greater than or equal to the balance");
+            throw new InvalidTransferException("Insufficient balance: transfer amount cannot exceed available balance");
         }
 
         fromAccount.setBalance(fromAccount.getBalance().subtract(transferRequest.getAmount()));
